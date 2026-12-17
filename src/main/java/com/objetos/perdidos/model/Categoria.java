@@ -1,7 +1,25 @@
 package com.objetos.perdidos.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "categorias")
 public class Categoria {
 
-    public int categoriaId;
-    public String nombre;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 100)
+    private String nombre;
+
+    protected Categoria() {
+    }
+
+    public Categoria(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public Long getId() { return id; }
+    public String getNombre() { return nombre; }
 }
